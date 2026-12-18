@@ -59,3 +59,12 @@ Android 14 is the minimum install version. We tested **Pixel 10, Android 17 and 
 [Sensor acquisition](src/main/java/dev/gianpaj/quietcue/Buds.kt) reads rotation and angular velocity from Android's type 37 head tracker. [Signal processing](src/main/java/dev/gianpaj/quietcue/Signal.kt) uses sensor timestamps to put unevenly spaced samples on a 100 Hz grid. The live filter tracks 8–16 Hz motion. [Recognition](src/main/java/dev/gianpaj/quietcue/Recognition.kt) uses dynamic time warping to compare motion patterns across three axes with your training examples.
 
 Recordings stay in app storage unless you export them. This repository includes the app and standalone tests. The original sensor recordings remain private.
+
+## References and credits
+
+- [Subvox](https://github.com/joeblau/subvox) explores silent speech with AirPods. Its use of motion energy helped frame our experiments on detecting when a movement starts and ends.
+- [InterTune](https://github.com/ItzSkyeYT/InterTune/blob/v0.13.5/app/src/main/java/com/dd3boh/outertune/playback/HeadTracking.kt) provided the Android listener we instrumented to confirm that the Pixel Buds deliver rotation and angular velocity. QuietCue runs independently of InterTune.
+- [Athena](https://github.com/SebaUbuntu/Athena/blob/bc310f3a8c9c63c79af682fb94af0c310ca7dd8b/module-sensors/src/main/java/dev/sebaubuntu/athena/modules/sensors/ext/SensorManager.kt) shows how to discover sensors as they connect. [RawS Music](https://github.com/QFDY-GZC/RawS-Music/blob/7694fc4d656bf2ea03bee5c6d8a719fbceb6b529/module/player/src/main/kotlin/com/rawsmusic/module/player/AndroidSpatialHeadTracker.kt) shows how to request a 10 ms reporting interval and check listener registration.
+- [Android's head tracker specification](https://source.android.com/docs/core/interaction/sensors/head-tracker-hid-protocol) describes the motion reports. [OpenControlPixelBudsPro2](https://github.com/tedsluis/opencontrolpixelbudspro2/blob/29ca74da0b8bd4767b5b19b76ddfa3c952c74487/captures/CAP-016-2026-08-18_06-31-31_06-33-58-Group_U/CAP-016-FINDINGS.md) gave us an independent Bluetooth capture to compare against the Buds' configuration replies.
+- [Sony Head Tracker](https://github.com/NicholasSlattery/sony-head-tracker) guided our macOS HID tests. [Mousepods](https://github.com/starman-tech/Mousepods) documents how AirPods deliver head motion on Linux.
+- [Shizuku](https://github.com/RikkaApps/Shizuku) lets QuietCue request temporary head tracker access on the phone. See the [setup guide](ANDROID.md) for the risks and how to revoke access.
