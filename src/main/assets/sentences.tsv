@@ -1,0 +1,100 @@
+train	I'm on my way
+train	I'll be there soon
+train	See you tomorrow
+train	I'm at home
+train	I'm at work
+train	Call me later
+train	I'll call you back
+train	What time is it
+train	Let me check
+train	Give me five minutes
+train	I'm running late
+train	I don't know
+train	That sounds good
+train	See you tonight
+train	I'll be home soon
+train	Call me tomorrow
+train	I'll call you tonight
+train	Are you at home
+train	Are you at work
+train	I'm on the bus
+train	I'm on the train
+train	Where are you
+train	I can hear you
+train	I can't hear you
+train	Can you hear me
+train	Can you help me
+train	I need a minute
+train	I need a break
+train	Meet me outside
+train	Meet me downstairs
+train	I'll see you later
+train	We can talk later
+train	Can we talk now
+train	Can we meet tonight
+train	Can we meet tomorrow
+train	I'm almost there
+train	I'm almost ready
+train	Are you ready
+train	I'm still here
+train	I'm still waiting
+train	I'll wait for you
+train	Wait for me
+train	Is that your bag
+train	Is that your phone
+train	Where is my bag
+train	Where is my phone
+train	Do you want coffee
+train	Do you want tea
+train	I'd like some water
+train	I'd like some coffee
+train	Please close the door
+train	Please open the door
+train	Please send me the address
+train	I sent you the address
+train	Did you get my message
+train	I got your message
+train	Thanks for your help
+train	Thank you so much
+train	That's fine with me
+train	That works for me
+train	I'll be back in five minutes
+train	I'll be there in ten minutes
+train	Let's meet at five
+train	Let's meet at ten
+train	I just got home
+train	I just got here
+train	I left my keys at home
+train	I left my bag at work
+train	Is it too late
+train	Is it too early
+train	We have plenty of time
+train	We don't have much time
+train	Sorry I missed your call
+train	I'll take the next bus
+train	I'll take the next train
+train	How was your day
+train	Have a good night
+train	Have a good day
+train	I'm going to bed
+train	I'm going to work
+validation-composed	Call me tonight
+validation-composed	I'm still at work
+validation-composed	Where are my keys
+validation-composed	Let's meet outside
+validation-composed	I'll be back soon
+validation-novel	I missed the flight
+validation-novel	Is lunch ready
+validation-novel	Please bring a jacket
+validation-novel	We need more milk
+validation-novel	I'm at the pharmacy
+test-composed	Can we talk tomorrow
+test-composed	I'm still at home
+test-composed	I'll be home in ten minutes
+test-composed	Meet me at work
+test-composed	Do you want some water
+test-novel	The elevator is broken
+test-novel	Can you pick up dinner
+test-novel	I'm stuck in traffic
+test-novel	Please check the weather
+test-novel	I forgot my wallet
