@@ -36,6 +36,8 @@ class Dictation(context: Context, private val scope: CoroutineScope) {
     var round by mutableIntStateOf(prefs.getInt("$program-round", 1))
     var position by mutableIntStateOf(prefs.getInt(program, 0))
     var prompts by mutableStateOf(corpus.prompts(program, round))
+    var last by mutableStateOf(prefs.getString("$program-last", null))
+        private set
     var session by mutableStateOf("")
     var stage by mutableStateOf("Inactive")
     val busy get() = stage != "Inactive"
@@ -61,29 +63,30 @@ class Dictation(context: Context, private val scope: CoroutineScope) {
         round = prefs.getInt("$program-round", 1)
         position = prefs.getInt(program, 0)
         prompts = corpus.prompts(program, round)
+        last = prefs.getString("$program-last", null)
         message = ""
     }
-    private fun progress(next: Int, take: String? = null) {
+    private fun progress(next: Int, take: String?) {
         position = next
+        last = take
         prefs.edit().putInt(program, next).putInt("$program-round", round)
             .putString("$program-last", take).apply()
     }
     fun newRound() {
         round++
         prompts = corpus.prompts(program, round)
-        progress(0)
+        progress(0, null)
         message = ""
     }
     fun skip() {
-        progress(position + 1)
+        progress(position + 1, last)
         message = "Skipped"
     }
     fun retry() {
-        prefs.getString("$program-last", null)?.let { id ->
-            val file = store.root.resolve("$id/take.json")
-            file.saveJson(JSONObject(file.readText()).put("state", "superseded"))
-        }
-        progress(position - 1)
+        val file = store.root.resolve("${last ?: return}/take.json")
+        val take = JSONObject(file.readText())
+        file.saveJson(take.put("state", "superseded"))
+        progress(take.getInt("position"), null)
         message = "Try this sentence again"
     }
     fun begin() {

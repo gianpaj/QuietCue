@@ -123,7 +123,7 @@ fun DictationScreen(d: Dictation, idleStatus: String) {
     if (d.message.isNotEmpty()) Text(d.message, color = if (d.message.startsWith("Saved")) mint else muted)
     if (!d.busy) {
         Row(fill,horizontalArrangement = Arrangement.SpaceBetween) {
-            if (!d.free && d.position > 0) TextButton(d::retry) { Text("Retry last") }
+            if (!d.free && d.last != null) TextButton(d::retry) { Text("Retry last") }
             if (!d.free && !done && active) TextButton(d::skip) { Text("Skip") }
             if (active) TextButton(d::pause) { Text("Pause") }
             else TextButton({ create.launch("quietcue-dictation.zip") }, enabled = !exporting) { Text("Export dictation") }
