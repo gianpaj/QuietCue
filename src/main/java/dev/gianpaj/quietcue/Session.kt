@@ -7,6 +7,7 @@ import java.io.File
 
 class Session(context:Context,val scope:CoroutineScope) {
     private val app=context.applicationContext
+    val dictation=Dictation(context,scope)
     val store=Store(File(context.filesDir,"sessions"))
     private val pending=context.getSharedPreferences("pending",0)
     var pendingCount by mutableIntStateOf(pending.getString("words",null)?.lines()?.size?:0)
@@ -116,6 +117,7 @@ class Session(context:Context,val scope:CoroutineScope) {
     }
 
     fun background() {
+        dictation.pause()
         confirmAccess = null
         access?.cancel()
         stop()
@@ -157,7 +159,7 @@ class Session(context:Context,val scope:CoroutineScope) {
         hz=0.0
         note=if(guided) "$progress of $total trials saved" else "Session saved"
     }
-    fun close(){stop();buds.close()}
+    fun close(){stop();buds.close();dictation.close()}
     fun pause(){task?.cancel();paused=true;stage="Paused"}
     fun discard(repeat:Boolean){
         val t=lastTrial?:return

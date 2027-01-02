@@ -40,8 +40,9 @@ class MainActivity:ComponentActivity(){
         s=Session(this,lifecycleScope)
         setContent{
             MaterialTheme(colorScheme=darkColorScheme(primary=mint,onPrimary=navy,background=navy,surface=panel,onSurface=white,onBackground=white,secondaryContainer=Color(0xff183c3d),onSecondaryContainer=mint)){
-                LaunchedEffect(s.active){
-                    if(s.active)window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+                val awake = s.active || s.dictation.session.isNotEmpty()
+                LaunchedEffect(awake){
+                    if(awake)window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                     else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 }
                 App(s)
@@ -82,12 +83,13 @@ class MainActivity:ComponentActivity(){
             0->listOf(.2f,.55f,.85f,.36f,.14f).forEachIndexed{j,n->line(.2f+j*.4f,1-n,.2f+j*.4f,1+n)}
             1->{drawCircle(c,.77f*h,style=Stroke(w));drawCircle(c,.3f*h)}
             2->{line(.24f,.46f,.8f,1f);line(.8f,1f,.24f,1.54f);line(1f,1.54f,1.8f,1.54f)}
+            4-> { line(.3f,.45f,1.7f,.45f);line(.3f,1f,1.7f,1f);line(.3f,1.55f,1.15f,1.55f) }
             3->listOf(.85f,.28f,1.18f).forEachIndexed{j,n->line(.4f+j*.6f,n,.4f+j*.6f,1.72f)}
         }
     }
 }
 @Composable fun App(s:Session){
-    val tabs=listOf("Live","Train","Commands","Results")
+    val tabs=listOf("Live","Train","Commands","Results","Dictation")
     val guided=s.active && s.guided
     s.confirmAccess?.let { allow ->
         AlertDialog(
@@ -101,24 +103,25 @@ class MainActivity:ComponentActivity(){
     Scaffold(containerColor=navy,bottomBar={
         if(!guided)NavigationBar(containerColor=navy){
             tabs.forEachIndexed{i,name->
-                NavigationBarItem(s.tab==i,{s.tab=i},{NavGlyph(i,if(s.tab==i)mint else muted)},label={Text(name)},enabled=!s.active || i==s.tab)
+                NavigationBarItem(s.tab==i,{if(s.tab==4 && i!=4)s.dictation.pause();s.tab=i},{NavGlyph(i,if(s.tab==i)mint else muted)},label={Text(name,fontSize=11.sp,maxLines=1)},enabled=(!s.active && !s.opening && !s.dictation.busy) || i==s.tab)
             }
         }
     }){pad->
-        Column(Modifier.fillMaxSize().padding(pad).padding(horizontal=22.dp).verticalScroll(rememberScrollState()).padding(vertical=16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
+        Column(Modifier.fillMaxSize().imePadding().padding(pad).padding(horizontal=22.dp).verticalScroll(rememberScrollState()).padding(vertical=16.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
             Row(fill,verticalAlignment=Alignment.CenterVertically){
                 Title(if(s.tab==0)"QuietCue" else tabs[s.tab])
                 Spacer(Modifier.weight(1f))
                 if(s.active && s.hz>0)Text(s.hz.f()+" Hz",color=mint,fontSize=18.sp)
             }
-            if(s.tab!=3) Text("●  "+s.status,color=if(s.status==STREAM)mint else muted,fontSize=14.sp)
+            if(s.tab!=3 && s.tab!=4) Text("●  "+s.status,color=if(s.status==STREAM)mint else muted,fontSize=14.sp)
             if(guided)Guide(s) else when(s.tab){
                 0->Live(s)
                 1->Train(s)
                 2->Commands(s)
                 3->Results(s)
+                4->DictationScreen(s.dictation,s.status)
             }
-            if(s.note.isNotEmpty())Hint(s.note)
+            if(s.tab!=4 && s.note.isNotEmpty())Hint(s.note)
         }
     }
 }

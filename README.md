@@ -2,7 +2,7 @@
 
 Silently mouth **“Open app”** or **“Send”**. QuietCue uses motion from Pixel Buds Pro 2 to guess which command you mouthed. You train it on your own movements. Everything runs on your Android phone, without microphone or internet access.
 
-[Set up QuietCue on Android](ANDROID.md) · [Build the app](#build-and-run) · [See the results](#what-worked)
+[Set up QuietCue on Android](ANDROID.md) · [Record silent sentences](DICTATION.md) · [Build the app](#build-and-run) · [See the results](#what-worked)
 
 <p align="center">
   <img src="screenshots/live.png" width="31%" alt="Live 8–16 Hz angular velocity trace from Pixel Buds Pro 2 with an Open app prediction">
@@ -18,6 +18,7 @@ These screenshots show real Pixel 10 recordings. The Live frequency counts Andro
 2. **Train** — Choose Quick. Follow three minutes of randomized prompts. For “Open app”, silently form the words. For Jaw only, open and close your mouth without forming words.
 3. **Commands** — Start in Manual mode. Wait for the countdown to finish, then mouth a command once. QuietCue can reject an unfamiliar movement. The score measures similarity to your examples.
 4. **Results** — Record a separate Test session in Train, then compare predictions with the prompts in Results.
+5. **Dictation** — Record yourself silently mouthing whole sentences. This [collects labeled recordings](DICTATION.md). It does not turn motion into text.
 
 Simulation is the default. Hands-free mode only shows predictions. QuietCue never sends a message automatically. It cannot dictate sentences or type into other apps.
 

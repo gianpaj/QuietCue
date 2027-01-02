@@ -32,6 +32,8 @@ In **Results**, select the training session to see how many examples qualified. 
 
 Start with **Commands → Manual → Start countdown**. Mouth either command once when the cue appears. The app shows a similarity score and can reject a movement as unknown. Leave **Allow manual actions** off to stay in simulation. Hands-free mode never launches apps or sends messages. It can mistake ordinary movement for a command.
 
+To record whole sentences, see [Record silent sentences](DICTATION.md). Dictation opens the access window again for **each recording**, not once per session.
+
 ## Troubleshooting
 
 | What you see | What to check |
@@ -53,4 +55,4 @@ On the tested Pixel, [Android SensorService](https://android.googlesource.com/pl
 
 QuietCue requests `restrict-ht` after the first sample, after a 4.5-second wait without samples, or when the app leaves the foreground. A separate shell timer requests restoration after ten seconds if the caller stops responding. These safeguards cannot guarantee restoration if Android kills every process involved.
 
-A successful connection writes `access.csv` in the session folder. Compare its restoration timestamp with `sensor_ns` in `events.csv`. The first checkpoint follows listener setup, so the interval between checkpoints understates the full time the switch was open.
+A successful command session connection writes `access.csv` in the session folder. Compare its restoration timestamp with `sensor_ns` in `events.csv`. The first checkpoint follows listener setup, so the interval between checkpoints understates the full time the switch was open. Dictation writes no `access.csv`. It saves the restoration time as `restored_ns` in `take.json`.
